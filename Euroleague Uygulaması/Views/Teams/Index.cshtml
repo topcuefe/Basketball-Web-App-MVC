@@ -14,10 +14,11 @@
 <div class="card shadow mb-4">
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-bordered" width="100%" cellspacing="0">
+            <table class="table table-bordered align-middle" width="100%" cellspacing="0">
                 <thead>
                     <tr>
                         <th>ID</th>
+                        <th>Logo</th> <!-- Yeni Eklenen Başlık -->
                         <th>Takım Adı</th>
                         <th>Koç</th>
                         <th>Kuruluş</th>
@@ -31,6 +32,17 @@
                         {
                             <tr>
                                 <td>@team.ID</td>
+                                <td>
+                                    <!-- Logo Varsa Göster, Yoksa Metin Yaz -->
+                                    @if (!string.IsNullOrEmpty(team.LogoUrl))
+                                    {
+                                        <img src="@team.LogoUrl" alt="@team.TeamName" style="width: 50px; height: 50px; object-fit: contain;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Logo Yok</span>
+                                    }
+                                </td>
                                 <td>@team.TeamName</td>
                                 <td>@team.CoachName</td>
                                 <td>@team.CreatedYear</td>
@@ -44,7 +56,7 @@
                     else
                     {
                         <tr>
-                            <td colspan="5" class="text-center">Henüz sisteme kayıtlı bir takım bulunmamaktadır.</td>
+                            <td colspan="6" class="text-center">Henüz sisteme kayıtlı bir takım bulunmamaktadır.</td>
                         </tr>
                     }
                 </tbody>
