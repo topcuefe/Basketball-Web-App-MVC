@@ -30,5 +30,25 @@ namespace Euroleague_Uygulaması.Controllers
             _context.SaveChanges();   // Veritabanına kaydet (SQL'e yaz)
             return RedirectToAction("Index"); // İşlem bitince listeye geri dön
         }
+
+        // 1. Aşama: Tıklanan takımı bul ve dolu formu ekrana getir
+        public IActionResult Edit(int id)
+        {
+            var team = _context.Teams.Find(id); // ID'ye göre veritabanından bul
+            if (team == null)
+            {
+                return NotFound(); // Eğer takım yoksa 404 Hata Sayfası döndür
+            }
+            return View(team); // Takımı sayfaya gönder
+        }
+
+        // 2. Aşama: Formdan gelen güncel veriyi veritabanına kaydet
+        [HttpPost]
+        public IActionResult Edit(Team team)
+        {
+            _context.Teams.Update(team); // Takımı EF Core'da güncelle
+            _context.SaveChanges();      // Veritabanına yaz
+            return RedirectToAction("Index"); // Listeye geri dön
+        }
     }
 }
