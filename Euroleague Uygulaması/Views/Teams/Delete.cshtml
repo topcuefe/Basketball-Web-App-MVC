@@ -1,0 +1,30 @@
+﻿@model Euroleague_Uygulaması.Models.Team
+
+@{
+    ViewData["Title"] = "Takım Sil";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Takım Sil</h1>
+    <a href="/Teams/Index" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+        <i class="fas fa-arrow-left fa-sm text-white-50"></i> İptal ve Listeye Dön
+    </a>
+</div>
+
+<div class="card shadow mb-4 border-bottom-danger">
+    <div class="card-body text-center">
+        <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+        <h4 class="text-gray-900"><b>@Model.TeamName</b> takımını silmek istediğinize emin misiniz?</h4>
+        <p class="text-danger">Bu işlem geri alınamaz!</p>
+
+        <form action="/Teams/Delete" method="post" class="mt-4">
+            <!-- GİZLİ ID ALANI: Hangi takımın silineceğini belirtir -->
+            <input type="hidden" name="Id" value="@Model.ID" />
+
+            <a href="/Teams/Index" class="btn btn-secondary mr-2">Hayır, İptal Et</a>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Evet, Kalıcı Olarak Sil
+            </button>
+        </form>
+    </div>
+</div>

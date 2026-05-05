@@ -50,5 +50,29 @@ namespace Euroleague_Uygulaması.Controllers
             _context.SaveChanges();      // Veritabanına yaz
             return RedirectToAction("Index"); // Listeye geri dön
         }
+
+        // 1. Aşama: Silinecek takımı bul ve onay sayfasına (View) gönder
+        public IActionResult Delete(int id)
+        {
+            var team = _context.Teams.Find(id);
+            if (team == null)
+            {
+                return NotFound();
+            }
+            return View(team);
+        }
+
+        // 2. Aşama: Onay butonuna basıldığında takımı veritabanından kalıcı olarak sil
+        [HttpPost, ActionName("Delete")]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var team = _context.Teams.Find(id);
+            if (team != null)
+            {
+                _context.Teams.Remove(team); // Takımı EF Core'dan sil
+                _context.SaveChanges();      // Değişikliği veritabanına yansıt
+            }
+            return RedirectToAction("Index"); // Listeye geri dön
+        }
     }
 }
