@@ -1,0 +1,40 @@
+﻿@model Euroleague_Uygulaması.Models.Team
+
+@{
+    ViewData["Title"] = "Yeni Takım Ekle";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Yeni Takım Ekle</h1>
+    <a href="/Teams/Index" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+        <i class="fas fa-arrow-left fa-sm text-white-50"></i> Listeye Dön
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <!-- Form verileri POST metoduyla Controller'daki Create metoduna gönderilecek -->
+        <form action="/Teams/Create" method="post">
+            <div class="form-group mb-3">
+                <label>Takım Adı</label>
+                <!-- name="" kısımları Team.cs içindeki özellik isimleriyle BİREBİR aynı olmalıdır -->
+                <input type="text" class="form-control" name="TeamName" required>
+            </div>
+            <div class="form-group mb-3">
+                <label>Koç Adı</label>
+                <input type="text" class="form-control" name="CoachName" required>
+            </div>
+            <div class="form-group mb-3">
+                <label>Kuruluş Yılı</label>
+                <input type="number" class="form-control" name="CreatedYear" required>
+            </div>
+            <div class="form-group mb-4">
+                <label>Logo URL (İsteğe Bağlı)</label>
+                <input type="text" class="form-control" name="LogoUrl">
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Takımı Kaydet
+            </button>
+        </form>
+    </div>
+</div>
