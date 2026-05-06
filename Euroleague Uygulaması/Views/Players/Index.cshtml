@@ -1,0 +1,57 @@
+﻿@model List<Euroleague_Uygulaması.Models.Player>
+
+@{
+    ViewData["Title"] = "Oyuncular";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Oyuncu Listesi</h1>
+    <a href="/Players/Create" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+        <i class="fas fa-plus fa-sm text-white-50"></i> Yeni Oyuncu Ekle
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ad Soyad</th>
+                        <th>Forma No</th>
+                        <th>Takımı</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        @foreach (var player in Model)
+                        {
+                            <tr>
+                                <td>@player.ID</td>
+                                <td>@player.FirstName @player.LastName</td>
+                                <td>@player.JerseyNumber</td>
+                                <!-- Include metodu sayesinde player.Team diyerek takım tablosuna geçiş yapabiliyoruz! -->
+                                <td>
+                                    <span class="badge bg-info text-dark">@player.Team.TeamName</span>
+                                </td>
+                                <td>
+                                    <a href="#" class="btn btn-warning btn-sm">Düzenle</a>
+                                    <a href="#" class="btn btn-danger btn-sm">Sil</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center">Henüz sisteme kayıtlı bir oyuncu bulunmamaktadır.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
