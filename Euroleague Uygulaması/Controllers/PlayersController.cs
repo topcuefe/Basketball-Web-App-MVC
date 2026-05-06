@@ -43,5 +43,29 @@ namespace Euroleague_Uygulaması.Controllers
             _context.SaveChanges();     // Veritabanına kaydet
             return RedirectToAction("Index"); // İşlem bitince oyuncu listesine geri dön
         }
+
+        // 1. AŞAMA: Düzenlenecek oyuncuyu bul ve formu dolu getir
+        public IActionResult Edit(int id)
+        {
+            var player = _context.Players.Find(id);
+            if (player == null)
+            {
+                return NotFound();
+            }
+
+            // Açılır liste (Dropdown) için takımları tekrar sayfaya göndermeliyiz!
+            ViewBag.Teams = _context.Teams.ToList();
+
+            return View(player);
+        }
+
+        // 2. AŞAMA: Formdan gelen güncel veriyi kaydet
+        [HttpPost]
+        public IActionResult Edit(Player player)
+        {
+            _context.Players.Update(player);  // Oyuncuyu güncelle
+            _context.SaveChanges();           // Veritabanına kaydet
+            return RedirectToAction("Index"); // Listeye dön
+        }
     }
 }

@@ -1,0 +1,62 @@
+﻿@model Euroleague_Uygulaması.Models.Player
+
+@{
+    ViewData["Title"] = "Oyuncu Düzenle";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Oyuncu Düzenle: @Model.FirstName @Model.LastName</h1>
+    <a href="/Players/Index" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+        <i class="fas fa-arrow-left fa-sm text-white-50"></i> İptal ve Geri Dön
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form action="/Players/Edit" method="post">
+            <!-- GİZLİ ID ALANI: Güncelleme için ŞARTTIR -->
+            <input type="hidden" name="Id" value="@Model.ID" />
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label>Adı</label>
+                    <input type="text" class="form-control" name="FirstName" value="@Model.FirstName" required>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label>Soyadı</label>
+                    <input type="text" class="form-control" name="LastName" value="@Model.LastName" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label>Forma Numarası</label>
+                    <input type="number" class="form-control" name="JerseyNumber" value="@Model.JerseyNumber" required min="0" max="99">
+                </div>
+
+                <div class="col-md-6 form-group mb-4">
+                    <label>Oynadığı Takım</label>
+                    <select class="form-control" name="TeamId" required>
+                        <option value="">-- Takım Seçiniz --</option>
+                        @foreach (var team in ViewBag.Teams as List<Euroleague_Uygulaması.Models.Team>)
+                        {
+                            <!-- Eğer döngüdeki takımın ID'si, oyuncunun mevcut takım ID'sine eşitse o seçeneği işaretle -->
+                            if (team.ID == Model.TeamID)
+                            {
+                                <option value="@team.ID" selected>@team.TeamName</option>
+                            }
+                            else
+                            {
+                                <option value="@team.ID">@team.TeamName</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning btn-block">
+                <i class="fas fa-edit"></i> Değişiklikleri Kaydet
+            </button>
+        </form>
+    </div>
+</div>
