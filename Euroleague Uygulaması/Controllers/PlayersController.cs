@@ -67,5 +67,32 @@ namespace Euroleague_Uygulaması.Controllers
             _context.SaveChanges();           // Veritabanına kaydet
             return RedirectToAction("Index"); // Listeye dön
         }
+
+        // 1. AŞAMA: Silinecek oyuncuyu bul ve onay sayfasına gönder
+        public IActionResult Delete(int id)
+        {
+            // Ekranda takım adını da göstermek istediğimiz için Include kullanıyoruz.
+            // Find(id) metodu Include ile birlikte kullanılamadığı için FirstOrDefault yapısını kullanıyoruz.
+            var player = _context.Players.Include(p => p.Team).FirstOrDefault(p => p.ID == id);
+
+            if (player == null)
+            {
+                return NotFound();
+            }
+            return View(player);
+        }
+
+        // 2. AŞAMA: Onay butonuna basıldığında oyuncuyu kalıcı olarak sil
+        [HttpPost, ActionName("Delete")]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var player = _context.Players.Find(id);
+            if (player != null)
+            {
+                _context.Players.Remove(player); // Oyuncuyu EF Core'dan sil
+                _context.SaveChanges();          // Değişikliği veritabanına yansıt
+            }
+            return RedirectToAction("Index"); // Listeye geri dön
+        }
     }
 }
