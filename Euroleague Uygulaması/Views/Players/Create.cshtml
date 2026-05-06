@@ -1,0 +1,57 @@
+﻿@model Euroleague_Uygulaması.Models.Player
+
+@{
+    ViewData["Title"] = "Yeni Oyuncu Ekle";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Yeni Oyuncu Ekle</h1>
+    <a href="/Players/Index" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+        <i class="fas fa-arrow-left fa-sm text-white-50"></i> Oyuncu Listesine Dön
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <!-- Form verileri POST metoduyla Controller'daki Create metoduna gönderilecek -->
+        <form action="/Players/Create" method="post">
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label>Adı</label>
+                    <input type="text" class="form-control" name="FirstName" required>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label>Soyadı</label>
+                    <input type="text" class="form-control" name="LastName" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label>Forma Numarası</label>
+                    <input type="number" class="form-control" name="JerseyNumber" required min="0" max="99">
+                </div>
+
+                <div class="col-md-6 form-group mb-4">
+                    <label>Oynadığı Takım</label>
+                    <!-- Bu bizim Açılır Listemiz (Dropdown) -->
+                    <!-- name="TeamId" kısmı Player modelindeki TeamId özelliği ile eşleşir -->
+                    <select class="form-control" name="TeamId" required>
+                        <option value="">-- Takım Seçiniz --</option>
+
+                        <!-- ViewBag ile gelen takımlar listesini döngüye sokup açılır listeyi dolduruyoruz -->
+                        @foreach (var team in ViewBag.Teams as List<Euroleague_Uygulaması.Models.Team>)
+                        {
+                            <option value="@team.ID">@team.TeamName</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-save"></i> Oyuncuyu Kaydet
+            </button>
+        </form>
+    </div>
+</div>
