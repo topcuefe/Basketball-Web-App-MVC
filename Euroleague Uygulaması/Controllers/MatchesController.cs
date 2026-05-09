@@ -46,5 +46,32 @@ namespace Euroleague_Uygulaması.Controllers
 
             return RedirectToAction("Index");
         }
+
+        // 1. AŞAMA: Düzenlenecek maçı bul ve formu dolu getir
+        public IActionResult Edit(int id)
+        {
+            var match = _context.Matches.Find(id);
+            if (match == null)
+            {
+                return NotFound();
+            }
+
+            // Açılır listeler (Dropdown) için takımları tekrar sayfaya gönderiyoruz
+            ViewBag.Teams = _context.Teams.ToList();
+            return View(match);
+        }
+
+        // 2. AŞAMA: Formdan gelen güncel veriyi kaydet ve SKORU YENİDEN HESAPLA
+        [HttpPost]
+        public IActionResult Edit(Match match)
+        {
+            // C# Gücü: Kullanıcı çeyrek skorunu değiştirmiş olabilir, toplamı baştan hesaplıyoruz!
+            match.HomeTeamScore = match.Q1HomeScore + match.Q2HomeScore + match.Q3HomeScore + match.Q4HomeScore + match.OTHomeScore;
+            match.AwayTeamScore = match.Q1AwayScore + match.Q2AwayScore + match.Q3AwayScore + match.Q4AwayScore + match.OTAwayScore;
+
+            _context.Matches.Update(match);  // Maçı güncelle
+            _context.SaveChanges();          // Veritabanına yaz
+            return RedirectToAction("Index"); // Fikstüre dön
+        }
     }
 }
