@@ -73,5 +73,34 @@ namespace Euroleague_Uygulaması.Controllers
             _context.SaveChanges();          // Veritabanına yaz
             return RedirectToAction("Index"); // Fikstüre dön
         }
+
+        // 1. AŞAMA: Silinecek maçı bul ve onay sayfasına gönder
+        public IActionResult Delete(int id)
+        {
+            // Maçın kime ait olduğunu ekranda göstermek için Ev Sahibi ve Deplasman takımlarını Include ile çekiyoruz.
+            var match = _context.Matches
+                .Include(m => m.HomeTeam)
+                .Include(m => m.AwayTeam)
+                .FirstOrDefault(m => m.ID == id);
+
+            if (match == null)
+            {
+                return NotFound();
+            }
+            return View(match);
+        }
+
+        // 2. AŞAMA: Onay butonuna basıldığında maçı kalıcı olarak sil
+        [HttpPost, ActionName("Delete")]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var match = _context.Matches.Find(id);
+            if (match != null)
+            {
+                _context.Matches.Remove(match);  // Maçı EF Core'dan sil
+                _context.SaveChanges();          // Değişikliği SQL'e yansıt
+            }
+            return RedirectToAction("Index"); // Fikstüre geri dön
+        }
     }
 }

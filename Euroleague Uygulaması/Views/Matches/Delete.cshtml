@@ -1,0 +1,36 @@
+﻿@model Euroleague_Uygulaması.Models.Match
+
+@{
+    ViewData["Title"] = "Maç Sil";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Maç Kaydını Sil</h1>
+    <a href="/Matches/Index" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+        <i class="fas fa-arrow-left fa-sm text-white-50"></i> İptal ve Fikstüre Dön
+    </a>
+</div>
+
+<div class="card shadow mb-4 border-bottom-danger">
+    <div class="card-body text-center">
+        <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+        <h4 class="text-gray-900">
+            <b>@Model.MatchDate.ToString("dd.MM.yyyy")</b> tarihli <br />
+            <span class="text-primary">@Model.HomeTeam.TeamName</span>
+            <b>(@Model.HomeTeamScore - @Model.AwayTeamScore)</b>
+            <span class="text-danger">@Model.AwayTeam.TeamName</span> <br />
+            maçını silmek istediğinize emin misiniz?
+        </h4>
+        <p class="text-danger mt-2">Bu işlem geri alınamaz ve tüm skor verileri silinir!</p>
+
+        <form action="/Matches/Delete" method="post" class="mt-4">
+            <!-- GİZLİ ID ALANI: Hangi maçın silineceğini belirtir -->
+            <input type="hidden" name="Id" value="@Model.ID" />
+
+            <a href="/Matches/Index" class="btn btn-secondary mr-2">Hayır, İptal Et</a>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Evet, Kalıcı Olarak Sil
+            </button>
+        </form>
+    </div>
+</div>
