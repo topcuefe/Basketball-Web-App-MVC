@@ -1,5 +1,122 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model List<Euroleague_Uygulaması.Models.Match>
+
+@{
+    ViewData["Title"] = "Gösterge Paneli (Dashboard)";
 }
 
-<h1>EuroLeague Projesine Hoş Geldiniz!</h1>
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">EuroLeague Yönetim Paneli</h1>
+</div>
+
+<!-- İstatistik Kartları -->
+<div class="row">
+
+    <!-- Toplam Takım Kartı -->
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Sistemdeki Takımlar
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.TotalTeams Takım</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-shield-alt fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toplam Oyuncu Kartı -->
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Kayıtlı Oyuncular
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.TotalPlayers Oyuncu</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toplam Maç Kartı -->
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Oynanan Maçlar
+                        </div>
+                        <div class="row no-gutters align-items-center">
+                            <div class="col-auto">
+                                <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">@ViewBag.TotalMatches Maç</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-basketball-ball fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Son 5 Maç Tablosu -->
+<div class="row">
+    <div class="col-lg-12 mb-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Son Oynanan Maçlar (Vitrin)</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center align-middle">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Ev Sahibi</th>
+                                <th>Skor</th>
+                                <th>Deplasman</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Count > 0)
+                            {
+                                @foreach (var match in Model)
+                                {
+                                    <tr>
+                                        <td>@match.MatchDate.ToString("dd.MM.yyyy")</td>
+                                        <td class="font-weight-bold text-right">@match.HomeTeam.TeamName</td>
+                                        <td>
+                                            <span class="badge bg-dark text-white p-2" style="font-size: 1em;">
+                                                @match.HomeTeamScore - @match.AwayTeamScore
+                                            </span>
+                                        </td>
+                                        <td class="font-weight-bold text-left">@match.AwayTeam.TeamName</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="4">Henüz maç kaydı bulunmamaktadır.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <a href="/Matches" class="btn btn-primary btn-sm mt-3">Tüm Fikstürü Gör &rarr;</a>
+            </div>
+        </div>
+    </div>
+</div>

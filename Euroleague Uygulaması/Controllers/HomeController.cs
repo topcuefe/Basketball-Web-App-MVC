@@ -1,21 +1,37 @@
-using System.Diagnostics;
+using Euroleague_Uygulaması.Data;
 using Euroleague_Uygulaması.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace Euroleague_Uygulaması.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly AppDbContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+        // İŞTE ÇÖZÜM BURADA: Sınıfın içinde sadece bu TEK yapıcı metot olmalı.
+        public HomeController(AppDbContext context)
         {
-            _logger = logger;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            return View();
+            // İstatistikleri hesapla
+            ViewBag.TotalTeams = _context.Teams.Count();
+            ViewBag.TotalPlayers = _context.Players.Count();
+            ViewBag.TotalMatches = _context.Matches.Count();
+
+            // Son 5 maçı al
+            var recentMatches = _context.Matches
+                .Include(m => m.HomeTeam)
+                .Include(m => m.AwayTeam)
+                .OrderByDescending(m => m.MatchDate)
+                .Take(5)
+                .ToList();
+
+            return View(recentMatches);
         }
 
         public IActionResult Privacy()
