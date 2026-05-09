@@ -1,10 +1,12 @@
 ﻿using Euroleague_Uygulaması.Data;
 using Euroleague_Uygulaması.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Euroleague_Uygulaması.Controllers
 {
+    [Authorize]
     public class TeamsController : Controller
     {
         private readonly AppDbContext _context;

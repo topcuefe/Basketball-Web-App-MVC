@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Euroleague_Uygulaması.Data;
+﻿using Euroleague_Uygulaması.Data;
 using Euroleague_Uygulaması.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore; // Include için şart!
 
 namespace Euroleague_Uygulaması.Controllers
 {
+    [Authorize]
     public class MatchesController : Controller
     {
         private readonly AppDbContext _context;

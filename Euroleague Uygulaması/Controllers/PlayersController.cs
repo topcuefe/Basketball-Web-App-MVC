@@ -1,10 +1,12 @@
 ﻿using Euroleague_Uygulaması.Data;
 using Euroleague_Uygulaması.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore; // Include metodu için bu şarttır!
 
 namespace Euroleague_Uygulaması.Controllers
 {
+    [Authorize]
     public class PlayersController : Controller
     {
         private readonly AppDbContext _context;
