@@ -14,6 +14,8 @@
         public int Q3AwayScore { get; set; }
         public int Q4HomeScore { get; set; }
         public int Q4AwayScore { get; set; }
+        public int OTHomeScore { get; set; } = 0; // Uzatma - Ev Sahibi (Varsayılan 0)
+        public int OTAwayScore { get; set; } = 0; // Uzatma - Deplasman (Varsayılan 0)
         public int HomeTeamScore { get; set; }
         public int AwayTeamScore { get; set; }
         public Team HomeTeam { get; set; }

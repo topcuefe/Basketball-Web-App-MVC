@@ -46,6 +46,15 @@
                                     <span class="badge bg-dark text-white" style="font-size: 1.1em;">
                                         @match.HomeTeamScore - @match.AwayTeamScore
                                     </span>
+
+                                    <!-- Eğer uzatma skorlarından herhangi biri 0'dan farklıysa, maç uzatmalara gitmiş demektir -->
+                                    @if (match.OTHomeScore != 0 || match.OTAwayScore != 0)
+                                    {
+                                        <br />
+                                        <span class="badge bg-warning text-dark mt-1" style="font-size: 0.7em;">
+                                            <i class="fas fa-clock"></i> UZ (OT)
+                                        </span>
+                                    }
                                 </td>
 
                                 <!-- Deplasman Takımı -->

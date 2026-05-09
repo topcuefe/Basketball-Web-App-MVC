@@ -38,8 +38,8 @@ namespace Euroleague_Uygulaması.Controllers
         public IActionResult Create(Match match)
         {
             // C# Gücü: Çeyrek skorlarını toplayıp genel maç skorunu arka planda belirliyoruz!
-            match.HomeTeamScore = match.Q1HomeScore + match.Q2HomeScore + match.Q3HomeScore + match.Q4HomeScore;
-            match.AwayTeamScore = match.Q1AwayScore + match.Q2AwayScore + match.Q3AwayScore + match.Q4AwayScore;
+            match.HomeTeamScore = match.Q1HomeScore + match.Q2HomeScore + match.Q3HomeScore + match.Q4HomeScore + match.OTHomeScore;
+            match.AwayTeamScore = match.Q1AwayScore + match.Q2AwayScore + match.Q3AwayScore + match.Q4AwayScore + match.OTAwayScore;
 
             _context.Matches.Add(match);
             _context.SaveChanges();
