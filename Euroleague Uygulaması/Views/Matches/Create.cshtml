@@ -1,0 +1,88 @@
+﻿@model Euroleague_Uygulaması.Models.Match
+
+@{
+    ViewData["Title"] = "Yeni Maç Ekle";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Yeni Maç Ekle</h1>
+    <a href="/Matches/Index" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+        <i class="fas fa-arrow-left fa-sm text-white-50"></i> Fikstüre Dön
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form action="/Matches/Create" method="post">
+
+            <!-- TARİH VE TAKIM SEÇİMLERİ -->
+            <div class="row bg-light p-3 mb-4 rounded">
+                <div class="col-md-4 form-group">
+                    <label class="font-weight-bold">Maç Tarihi ve Saati</label>
+                    <input type="datetime-local" class="form-control" name="MatchDate" required>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label class="font-weight-bold text-primary">Ev Sahibi Takım</label>
+                    <select class="form-control" name="HomeTeamID" required>
+                        <option value="">-- Ev Sahibi Seçiniz --</option>
+                        @foreach (var team in ViewBag.Teams as List<Euroleague_Uygulaması.Models.Team>)
+                        {
+                            <option value="@team.ID">@team.TeamName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label class="font-weight-bold text-danger">Deplasman Takımı</label>
+                    <select class="form-control" name="AwayTeamID" required>
+                        <option value="">-- Deplasman Seçiniz --</option>
+                        @foreach (var team in ViewBag.Teams as List<Euroleague_Uygulaması.Models.Team>)
+                        {
+                            <option value="@team.ID">@team.TeamName</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <!-- ÇEYREK SKORLARI GİRİŞ ALANI -->
+            <h5 class="mb-3 border-bottom pb-2">Çeyrek Skorları</h5>
+
+            <div class="row text-center mb-2">
+                <div class="col-md-2 font-weight-bold">Periyot</div>
+                <div class="col-md-5 font-weight-bold text-primary">Ev Sahibi</div>
+                <div class="col-md-5 font-weight-bold text-danger">Deplasman</div>
+            </div>
+
+            <!-- 1. Çeyrek -->
+            <div class="row mb-3">
+                <div class="col-md-2 text-center pt-2"><b>1. Çeyrek (Q1)</b></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q1HomeScore" value="0" min="0"></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q1AwayScore" value="0" min="0"></div>
+            </div>
+
+            <!-- 2. Çeyrek -->
+            <div class="row mb-3">
+                <div class="col-md-2 text-center pt-2"><b>2. Çeyrek (Q2)</b></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q2HomeScore" value="0" min="0"></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q2AwayScore" value="0" min="0"></div>
+            </div>
+
+            <!-- 3. Çeyrek -->
+            <div class="row mb-3">
+                <div class="col-md-2 text-center pt-2"><b>3. Çeyrek (Q3)</b></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q3HomeScore" value="0" min="0"></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q3AwayScore" value="0" min="0"></div>
+            </div>
+
+            <!-- 4. Çeyrek -->
+            <div class="row mb-4">
+                <div class="col-md-2 text-center pt-2"><b>4. Çeyrek (Q4)</b></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q4HomeScore" value="0" min="0"></div>
+                <div class="col-md-5"><input type="number" class="form-control text-center" name="Q4AwayScore" value="0" min="0"></div>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg btn-block mt-3">
+                <i class="fas fa-check-circle"></i> Maç Sonucunu Kaydet
+            </button>
+        </form>
+    </div>
+</div>
