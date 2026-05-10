@@ -1,0 +1,58 @@
+﻿@model List<Euroleague_Uygulaması.Models.StandingViewModel>
+
+@{
+    ViewData["Title"] = "Puan Durumu";
+    int rank = 1; // Sıralama sayacı
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">EuroLeague Puan Durumu</h1>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center" width="100%" cellspacing="0">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>#</th>
+                        <th class="text-left">Takım</th>
+                        <th title="Oynanan Maç">O</th>
+                        <th title="Galibiyet" class="text-success">G</th>
+                        <th title="Mağlubiyet" class="text-danger">M</th>
+                        <th title="Atılan Sayı">A</th>
+                        <th title="Yenilen Sayı">Y</th>
+                        <th title="Averaj">Ave</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var team in Model)
+                    {
+                        // İlk 6 takım Play-off'a direkt gider (Yeşil arka plan), 7-10 Play-in oynar (Sarı)
+                        string rowClass = rank <= 6 ? "bg-light border-left-success" : (rank <= 10 ? "border-left-warning" : "");
+
+                        <tr class="@rowClass font-weight-bold text-gray-800">
+                            <td>@rank</td>
+                            <td class="text-left">
+                                @if (!string.IsNullOrEmpty(team.LogoUrl))
+                                {
+                                    <img src="@team.LogoUrl" class="mr-2" style="width: 25px; height: 25px; object-fit: contain;" />
+                                }
+                                @team.TeamName
+                            </td>
+                            <td>@team.Played</td>
+                            <td class="text-success">@team.Wins</td>
+                            <td class="text-danger">@team.Losses</td>
+                            <td>@team.PointsFor</td>
+                            <td>@team.PointsAgainst</td>
+                            <td class="@(team.PointDifference > 0 ? "text-success" : (team.PointDifference < 0 ? "text-danger" : ""))">
+                                @(team.PointDifference > 0 ? "+" + team.PointDifference : team.PointDifference.ToString())
+                            </td>
+                        </tr>
+                        rank++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
