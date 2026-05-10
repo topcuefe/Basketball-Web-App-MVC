@@ -19,6 +19,10 @@
 
             <!-- TARİH VE TAKIM SEÇİMLERİ -->
             <div class="row bg-light p-3 mb-4 rounded">
+                <div class="col-md-12 form-group border-bottom pb-2 mb-3">
+                    <label class="font-weight-bold text-success">Maç Haftası (Örn: 1. Hafta)</label>
+                    <input type="number" class="form-control w-25" name="MatchWeek" value="1" min="1" max="34" required>
+                </div>
                 <div class="col-md-4 form-group">
                     <label class="font-weight-bold">Maç Tarihi ve Saati</label>
                     <!-- datetime-local tipinin doğru çalışması için formatı "yyyy-MM-ddTHH:mm" şeklinde vermeliyiz -->

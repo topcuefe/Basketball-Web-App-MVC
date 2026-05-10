@@ -5,6 +5,7 @@
         public int ID { get; set; }
         public int HomeTeamID { get; set; }
         public int AwayTeamID { get; set; }
+        public int MatchWeek { get; set; } = 1;
         public DateTime MatchDate { get; set; }
         public int Q1HomeScore { get; set; }
         public int Q1AwayScore { get; set; }

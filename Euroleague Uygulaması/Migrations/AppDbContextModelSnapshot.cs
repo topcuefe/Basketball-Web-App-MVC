@@ -45,6 +45,9 @@ namespace Euroleague_Uygulaması.Migrations
                     b.Property<DateTime>("MatchDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("MatchWeek")
+                        .HasColumnType("int");
+
                     b.Property<int>("OTAwayScore")
                         .HasColumnType("int");
 

@@ -22,7 +22,7 @@ namespace Euroleague_Uygulaması.Controllers
             var matches = _context.Matches
                 .Include(m => m.HomeTeam)
                 .Include(m => m.AwayTeam)
-                .OrderByDescending(m => m.MatchDate) // Maçları tarihe göre yeniden eskiye sıralayalım
+                .OrderBy(m => m.MatchWeek).ThenBy(m => m.MatchDate)
                 .ToList();
 
             return View(matches);
